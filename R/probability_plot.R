@@ -20,24 +20,17 @@ probability_plot <- function(dice = "2d20", roll_num = 999){
   outcome <- outcome_fact <- ct <- NULL
   
   # Roll number must be provided as a number
-  if(is.null(roll_num) || is.numeric(roll_num) != TRUE || length(roll_num) != 1)
-    stop("'roll_num' must be provided as a single number")
+  if(is.null(roll_num) || is.numeric(roll_num) != TRUE || length(roll_num) != 1 || roll_num < 1)
+    stop("'roll_num' must be provided as a single, positive number")
 
   # Make sure number of rolls is an integer
   roll_num <- round(x = roll_num, digits = 0)
 
-  # Roll an initial set of the specified dice
-  first_roll <- suppressMessages(dndR::roll(dice = dice, show_dice = FALSE))
-
-  # Handle case if someone is using 2d20
-  ## `dndR::roll` returns a differently-formatted object in this case
-  if(dice == "2d20"){
-    roll_results <- data.frame("outcome" = sum(first_roll[1], first_roll[2]))
-    # If not 2d20, just grab the roll outcome
-  } else { roll_results <- data.frame("outcome" = first_roll) }
+  # Make an empty dataframe to hold the roll results
+  roll_results <- data.frame("outcome" = integer(0))
 
   # Roll dice the user-specified number of times and store results
-  for(k in 1:roll_num){
+  for(k in seq_len(roll_num)){
 
     # Roll the next set of dice and store the result
     next_roll_raw <- suppressMessages(dndR::roll(dice = dice, show_dice = FALSE))
@@ -52,12 +45,15 @@ probability_plot <- function(dice = "2d20", roll_num = 999){
     roll_results <- dplyr::bind_rows(x = roll_results, y = next_roll) }
 
   # Identify dice type
-  dice_type <- stringr::str_extract(string = dice, pattern = "d[:digit:]{1,3}")
+  dice_type <- stringr::str_extract(string = dice, pattern = "d[:digit:]+")
 
   # Assemble color palette per dice type (colors roughly match `dndR` hex logo)
   dice_palette <- c("d2" = "#000000", "d3" = "#3c096c", "d4" = "#7209b7",
                     "d6" = "#168aad", "d8" = "#008000", "d10" = "#fca311",
                     "d12" = "#e85d04", "d20" = "#9d0208", "d100" = "#6a040f")
+
+  # Use a default color for dice that are not in the palette
+  if(dice_type %in% names(dice_palette) != TRUE){ dice_palette[dice_type] <- "#000000" }
 
   # Count frequency of each result
   result_freq <- roll_results %>%

@@ -52,15 +52,16 @@ encounter_creator <- function(party_level = NULL, party_size = NULL,
     capped_xp <- ceiling(x = max_xp - (max_xp * 0.65))
   } else {
     capped_xp <- ceiling(x = max_xp - (max_xp * 0.1)) }
+
+  # Error out if the XP pool is too small for the least difficult creature
+  if(capped_xp <= 10)
+    stop("XP pool is too small to create an encounter. Increase 'party_level', 'party_size', or 'difficulty'")
   
   # Make an empty list
   attempt_list <- list()
   
   # Loop across specified number of attempts
   for(k in 1:try){
-    
-    # Re-set the random seed
-    set.seed(seed = sample(x = 10^3, size = 1))
     
     # Identify all possible XP values for creatures
     available <- data.frame("creature_xp" = c(10, 25, 50, 100, 200, 450,

@@ -23,7 +23,7 @@
 roll <- function(dice = "d20", show_dice = FALSE, re_roll = FALSE){
 
   # Dice must be provided as a single character
-  if(is.null(dice) || is.character(dice) != TRUE || length(dice) != 1 || stringr::str_detect(string = dice, pattern = "d") != TRUE)
+  if(is.null(dice) || is.character(dice) != TRUE || length(dice) != 1 || stringr::str_detect(string = dice, pattern = "^([1-9][0-9]*)?d[1-9][0-9]*$") != TRUE)
     stop("'dice' must be specified as a character with a lowercase 'd' between the number of dice and the number of sides of that die type (e.g., '3d8')")
   
   # Warn and coerce to default if logical arguments are not correct
@@ -47,7 +47,7 @@ roll <- function(dice = "d20", show_dice = FALSE, re_roll = FALSE){
     dice_count <- 1 }
 
   # Identify which dice type
-  dice_type <- stringr::str_extract(string = dice, pattern = "d[:digit:]{1,3}")
+  dice_type <- stringr::str_extract(string = dice, pattern = "d[:digit:]+")
 
   # Identify number of dice faces (i.e., drop "d")
   dice_faces <- as.numeric(gsub(pattern = "d", replacement = "", x = dice_type))

@@ -18,8 +18,8 @@ pc_level_calc <- function(player_xp = NULL){
   xp_threshold <- NULL
 
   # Player XP must be provided as a single numeric value
-  if(is.null(player_xp) || is.numeric(player_xp) != TRUE || length(player_xp) != 1)
-    stop("'player_xp' must be specified as a single number")
+  if(is.null(player_xp) || is.numeric(player_xp) != TRUE || length(player_xp) != 1 || player_xp < 0)
+    stop("'player_xp' must be specified as a single number that is 0 or greater")
   
   # If no errors, build a quick reference table
   xp_reftable <- data.frame(player_level = seq(1:20),

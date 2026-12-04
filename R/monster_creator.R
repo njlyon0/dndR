@@ -2,7 +2,7 @@
 #'
 #' @description Returns the vital statistics of a randomized monster based on a the average player level and number of players in the party. This function follows the advice of [Zee Bashew](https://x.com/Zeebashew) on how to build interesting, challenging monsters for your party. These monsters are built somewhat according to the fifth edition Dungeon Master's Guide (2014 version) for creating monsters, partly Zee's [YouTube video on homebrewing monsters based on The Witcher videogame](https://www.youtube.com/watch?v=GhjkPv4qo5w), and partly on my own sensibilities about scaling the difficulty of a creature. Creatures are spawned randomly so you may need to re-run the function several times (or mentally modify one or more parts of the output) to get a monster that fits your campaign and players, but the vulnerabilities and resistances should allow for cool quest building around what this function provides. Happy DMing!
 #'
-#' @param party_level (numeric) indicating the average party level. If all players are the same level, that level is the average party level
+#' @param party_level (numeric) whole number for the average party level. If all players are the same level, that level is the average party level
 #' @param party_size (numeric) indicating how many player characters (PCs) are in the party
 #'
 #' @return (dataframe) two columns and 15 rows
@@ -21,8 +21,8 @@ monster_creator <- function(party_level = NULL, party_size = NULL){
   score <- ability_actual <- modifier <- modifier_calc <- NULL
   
   # Party level must be specified as a single number
-  if(is.null(party_level) || is.numeric(party_level) != TRUE || length(party_level) != 1)
-    stop("'party_level' must be defined as a single number")
+  if(is.null(party_level) || is.numeric(party_level) != TRUE || length(party_level) != 1 || party_level < 1 || party_level %% 1 != 0)
+    stop("'party_level' must be defined as a single, positive whole number")
   
   # Same error check for party size
   if(is.null(party_size) || is.numeric(party_size) != TRUE || length(party_size) != 1)
@@ -32,6 +32,10 @@ monster_creator <- function(party_level = NULL, party_size = NULL){
   if(party_size <= 3){ cr_actual <- party_level + 2}
   if(party_size > 3 & party_size <= 5){ cr_actual <- party_level + 3}
   if(party_size > 5){ cr_actual <- party_level + 5}
+
+  # Error out if the challenge rating is greater than the maximum
+  if(cr_actual > 30)
+    stop("'party_level' is too high for this 'party_size'. The challenge rating of the monster must be 30 or less")
   
   # Identify the DMG's recommendation for that monster
   monster_raw <- dndR::monster_stats(cr = cr_actual) %>%

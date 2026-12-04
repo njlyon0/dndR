@@ -22,8 +22,8 @@ xp_pool <- function(party_level = NULL, party_size = NULL, ver = NULL, difficult
   pc_level <- xp <- NULL
   
   # Party level must be specified as a single number
-  if(is.null(party_level) || is.numeric(party_level) != TRUE || length(party_level) != 1)
-    stop("'party_level' must be defined as a single number")
+  if(is.null(party_level) || is.numeric(party_level) != TRUE || length(party_level) != 1 || party_level < 1)
+    stop("'party_level' must be defined as a single number that is 1 or greater")
   
   # Same error check for party size
   if(is.null(party_size) || is.numeric(party_size) != TRUE || length(party_size) != 1)

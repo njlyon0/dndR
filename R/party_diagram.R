@@ -55,33 +55,33 @@ party_diagram <- function(by = "player", pc_stats = NULL, quiet = FALSE) {
       # Request name from user
       pc_value <- list()
       name <-
-        readline(prompt = sprintf("Name (leave empty for 'PC %s'): ", i))
+        base::readline(prompt = sprintf("Name (leave empty for 'PC %s'): ", i))
       if(name == ""){ name <- sprintf("PC %s", i) }
       
       # Request ability scores for this PC from user
       ## Strength
-      pc_value["STR"] <- readline(prompt = "STR: ")
-      if (!grepl("^[0-9]*$", pc_value["STR"])) {
+      pc_value["STR"] <- base::readline(prompt = "STR: ")
+      if (!grepl("^[0-9]+$", pc_value["STR"])) {
         stop("Ability score must only contain numbers") }
       ## Dexterity
-      pc_value["DEX"] <- readline(prompt = "DEX: ")
-      if (!grepl("^[0-9]*$", pc_value["DEX"])) {
+      pc_value["DEX"] <- base::readline(prompt = "DEX: ")
+      if (!grepl("^[0-9]+$", pc_value["DEX"])) {
         stop("Ability score must only contain numbers") }
       ## Constitution
-      pc_value["CON"] <- readline(prompt = "CON: ")
-      if (!grepl("^[0-9]*$", pc_value["CON"])) {
+      pc_value["CON"] <- base::readline(prompt = "CON: ")
+      if (!grepl("^[0-9]+$", pc_value["CON"])) {
         stop("Ability score must only contain numbers") }
       ## Intelligence
-      pc_value["INT"] <- readline(prompt = "INT: ")
-      if (!grepl("^[0-9]*$", pc_value["INT"])) {
+      pc_value["INT"] <- base::readline(prompt = "INT: ")
+      if (!grepl("^[0-9]+$", pc_value["INT"])) {
         stop("Ability score must only contain numbers") }
       ## Wisdom
-      pc_value["WIS"] <- readline(prompt = "WIS: ")
-      if (!grepl("^[0-9]*$", pc_value["WIS"])) {
+      pc_value["WIS"] <- base::readline(prompt = "WIS: ")
+      if (!grepl("^[0-9]+$", pc_value["WIS"])) {
         stop("Ability score must only contain numbers") }
       ## Charisma
-      pc_value["CHA"] <- readline(prompt = "CHA: ")
-      if (!grepl("^[0-9]*$", pc_value["CHA"])) {
+      pc_value["CHA"] <- base::readline(prompt = "CHA: ")
+      if (!grepl("^[0-9]+$", pc_value["CHA"])) {
         stop("Ability score must only contain numbers") }
       
       # Assemble statistics into list and advance counter
@@ -89,7 +89,7 @@ party_diagram <- function(by = "player", pc_stats = NULL, quiet = FALSE) {
       i <- i + 1
       
       # Ask user if they want to add another PC and if they do, return to top  of 'while' loop
-      if (substr(x = readline(prompt = sprintf("Add PC %s? (yes/no): ", i)), start = 1, stop = 1) == "n") {
+      if (substr(x = base::readline(prompt = sprintf("Add PC %s? (yes/no): ", i)), start = 1, stop = 1) == "n") {
         break
       } else { next }
     }

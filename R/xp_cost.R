@@ -26,8 +26,8 @@ xp_cost <- function(monster_xp = NULL, monster_count = NULL, party_size = NULL, 
     stop("'monster_xp' must be specified as a single number")
   
   # Same error for number of monsters
-  if(is.null(monster_count) || is.numeric(monster_count) != TRUE || length(monster_count) != 1)
-    stop("'monster_count' must be specified as a single number")
+  if(is.null(monster_count) || is.numeric(monster_count) != TRUE || length(monster_count) != 1 || monster_count < 1 || monster_count %% 1 != 0)
+    stop("'monster_count' must be specified as a single, positive whole number")
   
   # Same error check for party size
   if(is.null(party_size) || is.numeric(party_size) != TRUE || length(party_size) != 1)

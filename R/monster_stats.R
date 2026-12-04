@@ -41,6 +41,15 @@ monster_stats <- function(xp = NULL, cr = NULL){
   # Load in the DMG's monster table
   monsters <- dndR::monster_table
 
+  # If CR is provided, use the XP of that CR in the table
+  ## The XP from `cr_convert` is approximate and can identify the row of a lower CR
+  if(is.null(cr) != TRUE){
+    cr_num <- cr
+    if(cr == "1/8"){ cr_num <- 1/8 }
+    if(cr == "1/4"){ cr_num <- 1/4 }
+    if(cr == "1/2"){ cr_num <- 1/2 }
+    xp_actual <- monsters$DMG_XP[monsters$Challenge == as.numeric(cr_num)] }
+
   # Identify the relevant row using the provided arguments
   relevant_monster <- monsters %>%
     dplyr::filter(DMG_XP <= xp_actual) %>%

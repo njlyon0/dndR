@@ -25,7 +25,7 @@ race_mods <- function(race = NULL){
   # Pick random race if that is specified
   if(race_lcase == "random"){
     race_lcase <- sample(x = dndR::dnd_races(), size = 1)
-    message("Random class selected: ", race_lcase) }
+    message("Random race selected: ", race_lcase) }
   
   # Create an empty dataframe to hold modifiers
   empty_block <- data.frame('ability' = base::as.factor(c("STR", "DEX", "CON",
