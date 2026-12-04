@@ -23,7 +23,7 @@ pak::pak("njlyon0/dndR")
 
 ## Contributing to `dndR`
 
-If you'd like to contribute function scripts or ideas, that is more than welcome! Please check out the [contributing guidelines](https://njlyon0.github.io/dndR/CONTRIBUTING.html) and follow the instructions described there.
+As of `v3.1.2`, I use AI to ensure that unit tests have full coverage and to diagnose particularly pernicious bugs. If you want to contribute to this package, **please review the [contributing guidelines](https://github.com/njlyon0/dndR/blob/main/CONTRIBUTING.md) and be sure to declare your AI use as directed there.**
 
 ### Package Contributors
 
