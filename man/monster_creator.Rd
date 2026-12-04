@@ -7,7 +7,7 @@
 monster_creator(party_level = NULL, party_size = NULL)
 }
 \arguments{
-\item{party_level}{(numeric) indicating the average party level. If all players are the same level, that level is the average party level}
+\item{party_level}{(numeric) whole number for the average party level. If all players are the same level, that level is the average party level}
 
 \item{party_size}{(numeric) indicating how many player characters (PCs) are in the party}
 }
