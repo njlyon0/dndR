@@ -30,5 +30,5 @@ results appended
 ``` r
 # Re-roll ones from a prior result
 dndR::reroll(dice_faces = 8, first_result = c(1, 3, 1))
-#> [1] 3 5 8
+#> [1] 3 8 5
 ```

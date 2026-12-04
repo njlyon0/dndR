@@ -72,21 +72,21 @@ the roll modifier for each of the six abilities
 dndR::pc_creator(class = 'barbarian', race = 'warforged', score_method = "4d6", quiet = TRUE)
 #> Warforged get +1 to one (non-CON) ability. You'll need to do that manually.
 #>   ability raw_score race_modifier score roll_modifier
-#> 1     STR        14             0    14            +2
-#> 2     DEX        10             0    10            +0
-#> 3     CON        13             2    15            +2
-#> 4     INT        10             0    10            +0
-#> 5     WIS         7             0     7            -2
-#> 6     CHA        12             0    12            +1
+#> 1     STR        13             0    13            +1
+#> 2     DEX         8             0     8            -1
+#> 3     CON        10             2    12            +1
+#> 4     INT         9             0     9            -1
+#> 5     WIS        10             0    10            +0
+#> 6     CHA         8             0     8            -1
 
 # Or you can roll separately and then create a character with that dataframe
 my_scores <- dndR::ability_scores(method = "4d6", quiet = TRUE)
 dndR::pc_creator(class = 'sorcerer', race = 'orc', scores_rolled = TRUE, scores_df = my_scores)
 #>   ability raw_score race_modifier score roll_modifier
-#> 1     STR        12             2    14            +2
-#> 2     DEX        10             0    10            +0
-#> 3     CON        15             1    16            +3
-#> 4     INT         7             0     7            -2
-#> 5     WIS         8             0     8            -1
-#> 6     CHA        16             0    16            +3
+#> 1     STR        10             2    12            +1
+#> 2     DEX        11             0    11            +0
+#> 3     CON        17             1    18            +4
+#> 4     INT        12             0    12            +1
+#> 5     WIS        14             0    14            +2
+#> 6     CHA        18             0    18            +4
 ```

@@ -28,6 +28,6 @@ job) and a number of rows equal to \`npc_count\`
 ``` r
 # Create some information for an NPC
 dndR::npc_creator(npc_count = 1)
-#>              name  species        job
-#> 1 Kimbera Richett half orc ambassador
+#>           name    species    job
+#> 1 Iamus Moller changeling doctor
 ```

@@ -2,15 +2,9 @@
 
 ![](reference/figures/dndR_hex.png)
 
-The goal of `dndR` is to provide a suite of Dungeons & Dragons (Fifth
-Edition a.k.a. “5e”) related functions to help both players and Dungeon
-Masters (DMs). Check out the package website
-([njlyon0.github.io/dndR](https://njlyon0.github.io/dndR/)) for
-documentation of the functions currently included in the package. I am
-always willing to expand that list though so if you have a D&D-related
-task that could be cool as a function, please [review the contributing
-guidelines](https://njlyon0.github.io/dndR/CONTRIBUTING.html) on how to
-share your idea!
+`dndR` provides Dungeons & Dragons (mostly Fifth Edition a.k.a. “5e”) R
+functions for players and dungeon masaters. For specifics, see:
+[njlyon0.github.io/dndR](https://njlyon0.github.io/dndR/).
 
 ## Installation
 
@@ -25,10 +19,11 @@ pak::pak("njlyon0/dndR")
 
 ## Contributing to `dndR`
 
-If you’d like to contribute function scripts or ideas, that is more than
-welcome! Please check out the [contributing
-guidelines](https://njlyon0.github.io/dndR/CONTRIBUTING.html) and follow
-the instructions described there.
+As of `v3.1.2`, I use AI to ensure that unit tests have full coverage
+and to diagnose particularly pernicious bugs. If you want to contribute
+to this package, **please review the [contributing
+guidelines](https://github.com/njlyon0/dndR/blob/main/CONTRIBUTING.md)
+and be sure to declare your AI use as directed there.**
 
 ### Package Contributors
 

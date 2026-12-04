@@ -11,7 +11,8 @@ Master’s Guide statistics they attempt to recapitulate.
 allows that function to handle both CR and XP inputs. The DMG specifies
 the XP value of a monster of any CR from 0 to 30 so `cr_convert` uses
 the formula of that line to avoid querying the table for this
-conversion.
+conversion. For CRs less than 1 (0, 1/8, 1/4, and 1/2), `cr_convert`
+returns the DMG values exactly.
 
 Below is the comparison of the DMG’s XP-to-CR curve and the one produced
 by `cr_convert`.

@@ -76,13 +76,12 @@ of the returned creatures
 ``` r
 # Create a hard encounter for a 2-person, 9th level party under the 2014 rules
 dndR::encounter_creator(party_level = 9, party_size = 2, ver = "2014", difficulty = "hard")
-#> # A tibble: 4 × 4
+#> # A tibble: 3 × 4
 #>   creature_xp creature_count encounter_xp_pool encounter_xp_cost
 #>         <dbl>          <int>             <dbl>             <dbl>
 #> 1        1100              1              3300              3275
-#> 2         100              1              3300              3275
-#> 3          50              2              3300              3275
-#> 4          10              1              3300              3275
+#> 2         200              1              3300              3275
+#> 3          10              1              3300              3275
 
 # Create a moderate encounter for a 4-person, 5th level party in the 2024 version
 ## And allow no more than 6 creatures

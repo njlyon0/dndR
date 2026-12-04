@@ -25,8 +25,8 @@ monster_creator(party_level = NULL, party_size = NULL)
 
 - party_level:
 
-  (numeric) indicating the average party level. If all players are the
-  same level, that level is the average party level
+  (numeric) whole number for the average party level. If all players are
+  the same level, that level is the average party level
 
 - party_size:
 
@@ -41,20 +41,20 @@ monster_creator(party_level = NULL, party_size = NULL)
 ``` r
 # Creates a monster from the specified average party level
 dndR::monster_creator(party_level = 4, party_size = 3)
-#>             statistic                                             value
-#> 1          Hit_Points                                                77
-#> 2         Armor_Class                                                15
-#> 3          Prof_Bonus                                                 3
-#> 4        Attack_Bonus                                                 6
-#> 5             Save_DC                                                15
-#> 6  Prof_Saving_Throws                                          CON; WIS
-#> 7           Immune_to                             bludgeoning; piercing
-#> 8        Resistant_to slashing; poison; cold; non-magical damage; force
-#> 9       Vulnerable_to                                         lightning
-#> 10                STR                                                +0
-#> 11                DEX                                                +1
-#> 12                CON                                                +1
-#> 13                INT                                                +1
-#> 14                WIS                                                +2
-#> 15                CHA                                                +1
+#>             statistic                                       value
+#> 1          Hit_Points                                          77
+#> 2         Armor_Class                                          15
+#> 3          Prof_Bonus                                           3
+#> 4        Attack_Bonus                                           6
+#> 5             Save_DC                                          15
+#> 6  Prof_Saving_Throws                                    DEX; STR
+#> 7           Immune_to                            piercing; poison
+#> 8        Resistant_to cold; bludgeoning; lightning; radiant; fire
+#> 9       Vulnerable_to                                       force
+#> 10                STR                                          +1
+#> 11                DEX                                          +1
+#> 12                CON                                          +1
+#> 13                INT                                          +0
+#> 14                WIS                                          +1
+#> 15                CHA                                          +1
 ```
