@@ -2,21 +2,21 @@
 ## testthat::test_file(file.path("tests", "testthat", "test-<SCRIPT NAME>.R"))
 
 # Error testing
-test_that("Errors work as desired", {
-  expect_error()
+testthat::test_that("Errors work as desired", {
+  testthat::expect_error()
 })
 
 # Warning testing
-test_that("Warnings work as desired", {
-  expect_warning()
+testthat::test_that("Warnings work as desired", {
+  testthat::expect_warning()
 })
 
 # Message testing
-test_that("Messages work as desired", {
-  expect_message()
+testthat::test_that("Messages work as desired", {
+  testthat::expect_message()
 })
 
 # Output testing
-test_that("Outputs are as expected", {
-  expect_equal()
+testthat::test_that("Outputs are as expected", {
+  testthat::expect_equal()
 })
