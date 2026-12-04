@@ -10,7 +10,7 @@
 ![GitHub pull requests](https://img.shields.io/github/issues-pr/njlyon0/dndR)
 <!-- badges: end -->
 
-The goal of `dndR` is to provide a suite of Dungeons & Dragons (Fifth Edition a.k.a. "5e") related functions to help both players and Dungeon Masters (DMs). Check out the package website ([njlyon0.github.io/dndR](https://njlyon0.github.io/dndR/)) for documentation of the functions currently included in the package. I am always willing to expand that list though so if you have a D&D-related task that could be cool as a function, please [review the contributing guidelines](https://njlyon0.github.io/dndR/CONTRIBUTING.html) on how to share your idea!
+`dndR` provides Dungeons & Dragons (mostly Fifth Edition a.k.a. "5e") R functions for players and dungeon masaters. For specifics, see: [njlyon0.github.io/dndR](https://njlyon0.github.io/dndR/).
 
 ## Installation
 
