@@ -1,6 +1,26 @@
 # dndR Version 3.1.1.900
 
-This is the development version. Changes from the preceding version will be identified here as they are made.
+AI assistance: Bug Fixes & Testing -- Claude Code (Fable 5.2 for planning, Opus 5.5 for execution)
+
+## Bug Fixes
+
+- `probability_plot()` rolls the dice exactly `roll_num` times and uses a default color for dice that are not in its palette
+- `monster_stats()` returns the row of the supplied `cr` for all challenge ratings
+- `cr_convert()` returns the Dungeon Master's Guide XP values for challenge ratings less than 1
+- `encounter_creator()` does not change the random seed of the session
+- `encounter_creator()` returns a clear error when the XP pool is too small for an encounter
+- `roll()` returns an error for dice that it cannot read (e.g., "1d20+5") and supports dice with more than 999 faces
+- `xp_cost()`, `xp_pool()`, `pc_level_calc()` and `monster_creator()` return a clear error for values that are too low, too high, or not whole numbers
+- `party_diagram()` returns an error when an ability score is left blank
+- `race_mods()` message for a random race says "race"
+
+## Testing
+
+- Unit tests check output values and condition messages for all functions
+
+## Documentation
+
+- Clarifies contributing guidelines (esp. with respect to AI use and declaration)
 
 # dndR Version 3.1.1
 
