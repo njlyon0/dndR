@@ -1,3 +1,7 @@
+# dndR Version 3.1.2.900
+
+_Changes TBD_
+
 # dndR Version 3.1.2
 
 AI assistance: Bug Fixes & Testing -- Claude Code (Fable 5.2 for planning, Opus 5.5 for execution)
