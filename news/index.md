@@ -1,5 +1,9 @@
 # Changelog
 
+## dndR Version 3.1.2.900
+
+*Changes TBD*
+
 ## dndR Version 3.1.2
 
 AI assistance: Bug Fixes & Testing – Claude Code (Fable 5.2 for
